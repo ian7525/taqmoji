@@ -1,0 +1,42 @@
+{
+  "uiLang": {
+    "message": "en",
+    "description": "Language code used to pick emoji tooltip names: en or zh"
+  },
+  "extName": {
+    "message": "TaqMoji - Quick Emoji Copy"
+  },
+  "extDescription": {
+    "message": "TaqMoji: click once to copy an emoji. No more hunting for shortcuts."
+  },
+  "actionTitle": {
+    "message": "TaqMoji (Ctrl+Shift+E)"
+  },
+  "commandOpen": {
+    "message": "Open TaqMoji"
+  },
+  "searchPlaceholder": {
+    "message": "Search: heart, smile…"
+  },
+  "tabRecent": {
+    "message": "Recent"
+  },
+  "copied": {
+    "message": "Copied $1"
+  },
+  "copyFailed": {
+    "message": "Copy failed, please try again"
+  },
+  "emptySearch": {
+    "message": "No matching emoji 🤔"
+  },
+  "emptyRecent": {
+    "message": "Nothing here yet. Click an emoji to try it!"
+  },
+  "emptyCategory": {
+    "message": "This category is empty"
+  },
+  "themeToggle": {
+    "message": "Dark mode"
+  }
+}

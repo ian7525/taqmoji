@@ -1,0 +1,41 @@
+{
+  "uiLang": {
+    "message": "zh"
+  },
+  "extName": {
+    "message": "TaqMoji - Emoji速貼"
+  },
+  "extDescription": {
+    "message": "TaqMoji：點一下就複製表情符號，不用再記快捷鍵。"
+  },
+  "actionTitle": {
+    "message": "TaqMoji (Ctrl+Shift+E)"
+  },
+  "commandOpen": {
+    "message": "開啟 TaqMoji"
+  },
+  "searchPlaceholder": {
+    "message": "搜尋：愛心、笑、heart…"
+  },
+  "tabRecent": {
+    "message": "最近"
+  },
+  "copied": {
+    "message": "已複製 $1"
+  },
+  "copyFailed": {
+    "message": "複製失敗，請再試一次"
+  },
+  "emptySearch": {
+    "message": "找不到符合的表情 🤔"
+  },
+  "emptyRecent": {
+    "message": "還沒有使用紀錄，點一個表情試試看！"
+  },
+  "emptyCategory": {
+    "message": "這個分類還沒有表情"
+  },
+  "themeToggle": {
+    "message": "深色模式"
+  }
+}
