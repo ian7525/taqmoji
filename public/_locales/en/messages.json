@@ -38,5 +38,8 @@
   },
   "themeToggle": {
     "message": "Dark mode"
+  },
+  "effectsToggle": {
+    "message": "Background effects"
   }
 }

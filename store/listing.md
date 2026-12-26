@@ -29,9 +29,9 @@ Main features
 • One-click copy: click once, then paste anywhere — chats, email, documents.
 • Recent tab: your last 24 picks are always one click away.
 • Search in English or Chinese: type "smile" or "愛心" and press Enter to copy the top result.
-• 13 categories, including original kaomoji like (っ˘ω˘ς) and decorative symbols.
+• 12 categories, including original kaomoji like (っ˘ω˘ς) and decorative symbols.
 • Keyboard friendly: open with Ctrl+Shift+E and move with the arrow keys.
-• Light and dark themes.
+• Light and dark themes, plus seasonal background effects you can switch off.
 
 How to use
 1. Click the TaqMoji icon in the toolbar (or press Ctrl+Shift+E).
@@ -55,9 +55,9 @@ TaqMoji 讓你點一下就複製 emoji，再也不用到處找快捷鍵。
 • 一鍵複製：點一下，就能貼到聊天、郵件、文件等任何地方。
 • 最近使用：最近用過的 24 個，打開就能直接點。
 • 中英文搜尋：輸入「愛心」或「smile」，按 Enter 直接複製第一個結果。
-• 13 個分類，還有原創顏文字如 (っ˘ω˘ς) 和裝飾符號。
+• 12 個分類，還有原創顏文字如 (っ˘ω˘ς) 和裝飾符號。
 • 鍵盤操作：按 Ctrl+Shift+E 開啟，用方向鍵移動。
-• 深色／淺色主題。
+• 深色／淺色主題，以及可以關閉的節日背景特效。
 
 使用方式
 1. 點工具列的 TaqMoji 圖示（或按 Ctrl+Shift+E）。
@@ -71,6 +71,18 @@ TaqMoji 讓你點一下就複製 emoji，再也不用到處找快捷鍵。
 
 問題回報：https://github.com/ian7525/taqmoji/issues
 ```
+
+## Screenshots
+
+1280×800 JPEG, made with `store/screenshot-maker.html`, saved in `store/screenshots/`.
+⏎ = press Enter in the tool for a line break there; other lines wrap by themselves.
+
+| File | Popup capture | Title | Subtitle | Background |
+|---|---|---|---|---|
+| screenshot-1.jpg | Hearts tab, right after a click (toast visible) | Click once,⏎copy the emoji | Paste it anywhere with Ctrl+V | Light |
+| screenshot-2.jpg | Search "smile" | Find it fast | Search in English or Chinese | Light |
+| screenshot-3.jpg | Kaomoji tab | More than emoji | Original kaomoji⏎and decorative symbols | Light |
+| screenshot-4.jpg | Recent tab, dark theme | Your favorites first | Recent tab⏎Light and dark themes | Dark |
 
 ## Privacy tab
 

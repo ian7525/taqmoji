@@ -13,10 +13,12 @@ const FLAKE_COUNT = 45;
  * Draws gently falling snow on a full-window canvas.
  * The color comes from the --snow CSS variable so it follows the light/dark theme.
  * With "reduce motion" turned on in the OS, a single still frame is drawn instead.
+ * Returns a function that stops the animation.
  */
-export function startSnow(canvas: HTMLCanvasElement): void {
+export function startSnow(canvas: HTMLCanvasElement): () => void {
   const ctx = canvas.getContext('2d');
-  if (!ctx) return;
+  if (!ctx) return () => {};
+  let stopped = false;
 
   const dpr = window.devicePixelRatio || 1;
   // Size to the canvas itself (it fills the popup body), not the browser window.
@@ -48,6 +50,7 @@ export function startSnow(canvas: HTMLCanvasElement): void {
   };
 
   const step = () => {
+    if (stopped) return;
     for (const f of flakes) {
       f.phase += 0.02;
       f.y += f.speed;
@@ -62,6 +65,9 @@ export function startSnow(canvas: HTMLCanvasElement): void {
 
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) draw();
   else requestAnimationFrame(step);
+  return () => {
+    stopped = true;
+  };
 }
 
 /** Builds the string of twinkling Christmas lights along the top edge. */

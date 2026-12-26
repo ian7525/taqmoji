@@ -214,6 +214,7 @@ footer {
   display: flex;
   align-items: center;
   justify-content: flex-end;
+  gap: 8px;
   padding: 6px 10px;
   border-top: 1px solid var(--line);
   color: var(--muted);
@@ -263,6 +264,22 @@ footer {
 .switch input:checked ~ .track { background: #3b3f6b; }
 .switch input:checked ~ .thumb { transform: translateX(22px); }
 .switch input:focus-visible ~ .track { box-shadow: 0 0 0 2px var(--accent); }
+/* Footer: "✨ Background effects" text plus a small switch; clicking the text toggles too. */
+.effects-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: 4px;
+  cursor: pointer;
+  user-select: none;
+}
+.effects-control:hover { color: var(--fg); }
+/* Smaller switch variant used in the footer. */
+.switch.mini { width: 34px; height: 18px; }
+.switch.mini .track { padding: 0 4px; font-size: 9px; }
+.switch.mini .thumb { top: 2px; left: 2px; width: 14px; height: 14px; }
+.switch.mini input:checked ~ .track { background: var(--accent); }
+.switch.mini input:checked ~ .thumb { transform: translateX(16px); }
 
 #toast {
   position: fixed;
@@ -288,6 +305,10 @@ body:not([data-season]) .season-only { display: none; }
 body:not([data-season='christmas']) .xmas-only { display: none; }
 body[data-season='christmas'] { background: var(--xmas-bg); }
 body[data-season='newYear'] { background: var(--newyear-bg); }
+/* Effects switched off: plain background, no canvas, no lights (the footer switch stays). */
+body[data-season][data-effects='off'] { background: var(--bg); }
+body[data-effects='off'] #effects,
+body[data-effects='off'] #lights { display: none; }
 /* Snow / fireworks canvas sits behind everything (never covers the emoji) and ignores clicks. */
 body[data-season] { position: relative; }
 #effects {

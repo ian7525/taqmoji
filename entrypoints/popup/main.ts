@@ -6,7 +6,8 @@ import { addRecent, loadRecent } from '../../src/recent';
 import { findSticker, searchStickers, stickerName } from '../../src/search';
 import { localStorageArea } from '../../src/storage';
 import { applyTheme, loadTheme, saveTheme } from '../../src/theme';
-import { currentSeason, newYearNumber } from '../../src/season';
+import { currentSeason, newYearNumber, type Season } from '../../src/season';
+import { loadEffectsEnabled, saveEffectsEnabled } from '../../src/effects';
 import { cellSpan } from '../../src/layout';
 import type { Lang, Sticker } from '../../src/types';
 import { buildLights, startSnow } from './snow';
@@ -26,6 +27,7 @@ const emptyEl = $('empty');
 const toastEl = $('toast');
 const versionEl = $('version');
 const themeToggle = $<HTMLInputElement>('theme-toggle');
+const effectsToggle = $<HTMLInputElement>('effects-toggle');
 
 // ---------- Light/dark theme (applied first, before anything renders) ----------
 const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
@@ -198,14 +200,35 @@ function focusCell(i: number) {
 }
 
 // ---------- Seasonal decorations ----------
+let stopEffects: (() => void) | null = null;
+
 function startSeason(now: Date) {
   const season = currentSeason(now);
-  if (!season) return;
+  if (!season) return; // No season: the effects switch stays hidden.
   document.body.dataset.season = season;
+
+  // The footer switch lets the user turn the effects off; the choice is remembered.
+  effectsToggle.checked = loadEffectsEnabled(localStorage);
+  // The wrapping <label> gives the switch its accessible name.
+  $('effects-label').textContent = t('effectsToggle');
+  effectsToggle.addEventListener('change', () => {
+    saveEffectsEnabled(localStorage, effectsToggle.checked);
+    setEffects(season, now, effectsToggle.checked);
+  });
+  setEffects(season, now, effectsToggle.checked);
+}
+
+/** Starts or stops the seasonal animation; CSS hides the canvas and lights when off. */
+function setEffects(season: Season, now: Date, on: boolean) {
+  document.body.dataset.effects = on ? 'on' : 'off';
+  stopEffects?.();
+  stopEffects = null;
+  if (!on) return;
+
   const canvas = $<HTMLCanvasElement>('effects');
   if (season === 'christmas') {
     buildLights($('lights'));
-    startSnow(canvas);
+    stopEffects = startSnow(canvas);
   } else {
     // The year in the message updates by itself: late December 2027 shows 2028, and so on.
     const year = String(newYearNumber(now));
@@ -214,7 +237,7 @@ function startSeason(now: Date) {
     // 61 px lower; sparks reach ≈ 90 px).
     const width = canvas.clientWidth;
     const height = canvas.clientHeight;
-    startFireworks(canvas, {
+    stopEffects = startFireworks(canvas, {
       launchX: width * 0.67,
       launchY: document.querySelector('footer')!.offsetTop,
       burstX: width * 0.605,

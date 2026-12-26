@@ -36,6 +36,16 @@
       </main>
     </div>
     <footer>
+      <!-- Only shown while a seasonal effect is active (see .season-only in style.css). -->
+      <!-- A visible text label, so the switch makes sense even when it is off. -->
+      <label class="effects-control season-only">
+        <span>✨ <span id="effects-label"></span></span>
+        <span class="switch mini">
+          <input id="effects-toggle" type="checkbox" role="switch" />
+          <span class="track" aria-hidden="true"></span>
+          <span class="thumb" aria-hidden="true"></span>
+        </span>
+      </label>
       <span id="version"></span>
     </footer>
     <div id="toast" role="status" aria-live="polite"></div>

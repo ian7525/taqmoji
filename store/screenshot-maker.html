@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>TaqMoji store screenshot maker</title>
+<style>
+  body { font: 14px system-ui, sans-serif; margin: 24px; color: #222; }
+  .controls { display: grid; grid-template-columns: max-content 1fr; gap: 8px 12px; max-width: 760px; align-items: center; }
+  textarea { font: inherit; width: 100%; }
+  canvas { width: 960px; height: 600px; margin-top: 16px; outline: 1px solid #ccc; display: block; }
+  button { font: inherit; padding: 6px 14px; margin-top: 12px; }
+</style>
+</head>
+<body>
+<h1>Store screenshot maker (1280×800)</h1>
+<p>Pick a popup capture, write a short caption, then download. One screenshot = one point.
+  Exported as JPEG because the store wants screenshots without transparency (JPEG or 24-bit PNG without alpha;
+  a canvas PNG always has an alpha channel).</p>
+
+<div class="controls">
+  <label for="shot">Popup capture</label><input id="shot" type="file" accept="image/*">
+  <label for="title">Title</label><textarea id="title" rows="2">Click once,
+copy the emoji</textarea>
+  <label for="sub">Subtitle</label><textarea id="sub" rows="2">Paste it anywhere with Ctrl+V</textarea>
+  <label for="trim">Trim capture edges (px)</label>
+  <input id="trim" type="number" min="0" max="200" value="0" title="Cut this many pixels off every side of the capture, e.g. to remove bits of the browser window">
+  <label for="bg">Background</label>
+  <select id="bg">
+    <option value="light">Light (warm yellow)</option>
+    <option value="dark">Dark (night blue)</option>
+  </select>
+  <label for="name">File name</label><input id="name" value="screenshot-1.jpg">
+</div>
+<button id="download">Download JPEG</button>
+<canvas id="canvas" width="1280" height="800"></canvas>
+
+<script>
+const W = 1280, H = 800;
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+const $ = (id) => document.getElementById(id);
+const FONT = '"Segoe UI", "Microsoft JhengHei", system-ui, sans-serif';
+const THEMES = {
+  light: { from: '#fff6d6', to: '#ffd9a0', title: '#3a2a00', sub: '#6b5323' },
+  dark: { from: '#1b2140', to: '#3a2d6b', title: '#ffffff', sub: '#c9c6e8' },
+};
+let shot = null; // The popup capture as an <img>.
+
+/** Draws text from (x, y), wrapping at maxWidth; "\n" forces a break. Returns the next y. */
+function drawWrapped(text, x, y, maxWidth, lineHeight) {
+  for (const para of text.split('\n')) {
+    // Break at spaces for English; CJK text has no spaces, so fall back to per-character breaks.
+    const words = para.includes(' ') ? para.split(' ') : [...para];
+    const joiner = para.includes(' ') ? ' ' : '';
+    let line = '';
+    for (const word of words) {
+      const test = line ? line + joiner + word : word;
+      if (line && ctx.measureText(test).width > maxWidth) {
+        ctx.fillText(line, x, y);
+        y += lineHeight;
+        line = word;
+      } else {
+        line = test;
+      }
+    }
+    ctx.fillText(line, x, y);
+    y += lineHeight;
+  }
+  return y;
+}
+
+function roundRect(x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, r);
+}
+
+function draw() {
+  const theme = THEMES[$('bg').value];
+  // Full-bleed background (store screenshots must have square corners and no border).
+  const grad = ctx.createLinearGradient(0, 0, W, H);
+  grad.addColorStop(0, theme.from);
+  grad.addColorStop(1, theme.to);
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, W, H);
+
+  // Caption on the left: big enough to read when the store shrinks it to 640×400.
+  ctx.textBaseline = 'top';
+  ctx.fillStyle = theme.title;
+  ctx.font = `bold 60px ${FONT}`;
+  // Text stays left of the popup box (which starts at x = 600), so it never overlaps it.
+  const textWidth = 460;
+  let y = drawWrapped($('title').value, 80, 250, textWidth, 76);
+  ctx.fillStyle = theme.sub;
+  ctx.font = `32px ${FONT}`;
+  drawWrapped($('sub').value, 80, y + 20, textWidth, 46);
+
+  // Popup capture on the right, scaled to fit a 600×600 box, with a soft shadow.
+  const box = 600, right = W - 80;
+  if (shot) {
+    const trim = Math.max(0, Number($('trim').value) || 0);
+    const sw = shot.width - trim * 2, sh = shot.height - trim * 2;
+    const scale = Math.min(box / sw, box / sh);
+    const w = sw * scale, h = sh * scale;
+    const x = right - w, top = (H - h) / 2;
+    ctx.save();
+    ctx.shadowColor = 'rgba(0,0,0,0.25)';
+    ctx.shadowBlur = 40;
+    ctx.shadowOffsetY = 12;
+    roundRect(x, top, w, h, 14);
+    ctx.fillStyle = '#fff';
+    ctx.fill();
+    ctx.restore();
+    ctx.save();
+    roundRect(x, top, w, h, 14);
+    ctx.clip();
+    ctx.drawImage(shot, trim, trim, sw, sh, x, top, w, h);
+    ctx.restore();
+  } else {
+    ctx.strokeStyle = theme.sub;
+    ctx.setLineDash([12, 10]);
+    ctx.lineWidth = 3;
+    roundRect(right - box, (H - box) / 2, box, box, 14);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.font = `28px ${FONT}`;
+    ctx.fillText('Pick a popup capture', right - box + 150, H / 2 - 14);
+  }
+}
+
+$('shot').addEventListener('change', () => {
+  const file = $('shot').files[0];
+  if (!file) return;
+  // FileReader (not a file: URL) keeps the canvas exportable when opened from disk.
+  const reader = new FileReader();
+  reader.onload = () => {
+    const img = new Image();
+    img.onload = () => { shot = img; draw(); };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+});
+for (const id of ['title', 'sub', 'bg', 'trim']) $(id).addEventListener('input', draw);
+
+$('download').addEventListener('click', () => {
+  const link = document.createElement('a');
+  link.href = canvas.toDataURL('image/jpeg', 0.95);
+  link.download = $('name').value || 'screenshot.jpg';
+  link.click();
+});
+
+document.fonts.ready.then(draw);
+</script>
+</body>
+</html>

@@ -13,6 +13,7 @@ Click the TaqMoji toolbar icon (or press `Ctrl+Shift+E`), click an emoji, and it
   - Dec 1–24, Christmas: falling snow and string lights
   - Dec 25 – Jan 31, New Year: fireworks, with "Happy New Year {year}" in the middle (the year is calculated automatically)
   - Other months: the normal look
+  - While a seasonal effect is active, a small ✨ switch appears next to the version number (bottom right) to turn it off; the choice is remembered
 
 > Users install it from the Chrome Web Store and **do not need Node.js**. Node.js is only needed for development and packaging.
 

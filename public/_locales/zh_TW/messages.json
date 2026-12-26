@@ -37,5 +37,8 @@
   },
   "themeToggle": {
     "message": "深色模式"
+  },
+  "effectsToggle": {
+    "message": "背景特效"
   }
 }

@@ -89,11 +89,15 @@ const easeOutCubic = (t: number) => 1 - (1 - t) ** 3;
  *
  * Everything, message included, is drawn behind the emoji so it never covers them;
  * the canvas ignores clicks. With "reduce motion" turned on in the OS, one still burst
- * is drawn instead.
+ * is drawn instead. Returns a function that stops the animation.
  */
-export function startFireworks(canvas: HTMLCanvasElement, layout: FireworksLayout): void {
+export function startFireworks(canvas: HTMLCanvasElement, layout: FireworksLayout): () => void {
   const ctx = setUpCanvas(canvas);
-  if (!ctx) return;
+  if (!ctx) return () => {};
+  let stopped = false;
+  const stop = () => {
+    stopped = true;
+  };
   const width = canvas.clientWidth;
   const height = canvas.clientHeight;
 
@@ -270,6 +274,7 @@ export function startFireworks(canvas: HTMLCanvasElement, layout: FireworksLayou
 
   let untilLaunch = 0;
   const step = () => {
+    if (stopped) return;
     if (--untilLaunch <= 0) {
       launch();
       untilLaunch = LAUNCH_MIN + Math.random() * (LAUNCH_MAX - LAUNCH_MIN);
@@ -317,11 +322,12 @@ export function startFireworks(canvas: HTMLCanvasElement, layout: FireworksLayou
     textAge = TEXT_ASSEMBLE;
     glow.strength = 0.6;
     draw();
-    return;
+    return stop;
   }
 
   // The first rocket goes up right away.
   requestAnimationFrame(step);
+  return stop;
 }
 
 /**
