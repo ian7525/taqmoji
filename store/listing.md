@@ -98,4 +98,9 @@ device: the extension makes no network requests, and the data is deleted when th
 
 ### Data usage
 
-TODO: fill in when we reach the dashboard's privacy tab.
+- Remote code: **No, I am not using remote code** (all JS is in the package; no eval, no CDN).
+- Data types collected: **none checked**. The recent list is the user's own picks, kept only in
+  `chrome.storage.local`; nothing is sent off the device, read from web pages or tied to the user.
+- Certifications: check all three (not sold to third parties; not used for unrelated purposes; not used for
+  creditworthiness or lending).
+- Privacy policy URL: https://ian7525.github.io/taqmoji/privacy.html
