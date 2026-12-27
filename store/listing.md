@@ -19,6 +19,7 @@ Rules (from the store guidelines):
 | Privacy policy URL                         | https://ian7525.github.io/taqmoji/privacy.html |
 | Support URL                                | https://github.com/ian7525/taqmoji/issues      |
 | Homepage URL                               | https://github.com/ian7525/taqmoji             |
+| Store page                                 | https://chromewebstore.google.com/detail/taqmoji-quick-emoji-copy/fbnbmfkhbbikjebjgdbcacpeeggoammb |
 
 ## Description — English
 

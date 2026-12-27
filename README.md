@@ -2,6 +2,8 @@
 
 Click the TaqMoji toolbar icon (or press `Ctrl+Shift+E`), click an emoji, and it is copied to the clipboard, ready to paste anywhere.
 
+**[Install TaqMoji from the Chrome Web Store](https://chromewebstore.google.com/detail/taqmoji-quick-emoji-copy/fbnbmfkhbbikjebjgdbcacpeeggoammb)** (free)
+
 - Category sidebar on the left (icons only; hover to see the name; scrolls when there are many):
   Recent, Hearts, Faces, Hands, Animals, Food, Nature, Travel, Activities, Objects, Symbols, Kaomoji, Decorations
 - Kaomoji and decorations are original combinations, e.g. `(っ˘ω˘ς)`, `ʕ•̀ω•́ʔ✧`, `✧･ﾟ: *✧･ﾟ:*`. Longer items automatically get wider cells.
@@ -15,7 +17,7 @@ Click the TaqMoji toolbar icon (or press `Ctrl+Shift+E`), click an emoji, and it
   - Other months: the normal look
   - While a seasonal effect is active, a small ✨ switch appears next to the version number (bottom right) to turn it off; the choice is remembered
 
-> Users install it from the Chrome Web Store and **do not need Node.js**. Node.js is only needed for development and packaging.
+> Users install it from the [Chrome Web Store](https://chromewebstore.google.com/detail/taqmoji-quick-emoji-copy/fbnbmfkhbbikjebjgdbcacpeeggoammb) and **do not need Node.js**. Node.js is only needed for development and packaging.
 
 ## Development
 
